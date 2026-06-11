@@ -79,7 +79,9 @@ class FarmAPITests(APITestCase):
         url = reverse('farm-list')
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data), 1)
+        # Response is paginated, so access 'results'
+        data = response.data['results'] if isinstance(response.data, dict) else response.data
+        self.assertEqual(len(data), 1)
 
     def test_retrieve_farm(self):
         url = reverse('farm-detail', kwargs={'pk': self.farm.id})
@@ -116,7 +118,9 @@ class FarmAPITests(APITestCase):
         url = reverse('farm-list')
         response = self.client.get(url, {'status': Farm.ACTIVE})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data), 1)
+        # Response is paginated, so access 'results'
+        data = response.data['results'] if isinstance(response.data, dict) else response.data
+        self.assertEqual(len(data), 1)
 
     def test_user_cannot_edit_other_user_farm(self):
         self.client.force_authenticate(user=self.other_user)

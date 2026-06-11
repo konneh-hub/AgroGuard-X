@@ -25,6 +25,10 @@ urlpatterns = [
     path('api/farms/', include('farms.urls')),
     path('api/diagnosis/', include('diagnosis.urls')),
     path('api/weather_data/', include('weather_data.urls')),
+    path('api/forecasts/', include('forecasting.urls')),
+    path('api/financial/', include('financial.urls')),
+    path('api/maps/', include('maps.urls')),
+    path('api/admin/', include('administration.urls')),
 ]
 
 if settings.DEBUG:

@@ -22,8 +22,12 @@ class WeatherRecordModelTests(TestCase):
         self.farm = Farm.objects.create(
             owner=self.user,
             farm_name='Test Farm',
-            location='Test Location',
-            area_hectares=10.5,
+            crop_type='Maize',
+            farm_size=10.5,
+            district='Test District',
+            chiefdom='Test Chiefdom',
+            latitude=0.123,
+            longitude=32.456,
             planting_date=timezone.now().date()
         )
     
@@ -54,7 +58,7 @@ class WeatherRecordModelTests(TestCase):
             rainfall=60.0,
             wind_speed=50.0,
             weather_condition='stormy',
-            forecast_date=timezone.now().date()
+            forecast_date=(timezone.now() - timezone.timedelta(days=2)).date()
         )
         
         normal_record = WeatherRecord.objects.create(
@@ -79,7 +83,7 @@ class WeatherRecordModelTests(TestCase):
             rainfall=40.0,
             wind_speed=20.0,
             weather_condition='rainy',
-            forecast_date=timezone.now().date()
+            forecast_date=(timezone.now() - timezone.timedelta(days=1)).date()
         )
         
         low_impact = WeatherRecord.objects.create(
@@ -116,16 +120,24 @@ class WeatherRecordAPITests(APITestCase):
         self.farm1 = Farm.objects.create(
             owner=self.farmer,
             farm_name='Farm One',
-            location='Location One',
-            area_hectares=10.0,
+            crop_type='Maize',
+            farm_size=10.0,
+            district='Location One',
+            chiefdom='Chiefdom One',
+            latitude=0.123,
+            longitude=32.456,
             planting_date=timezone.now().date()
         )
         
         self.farm2 = Farm.objects.create(
             owner=self.other_farmer,
             farm_name='Farm Two',
-            location='Location Two',
-            area_hectares=20.0,
+            crop_type='Rice',
+            farm_size=20.0,
+            district='Location Two',
+            chiefdom='Chiefdom Two',
+            latitude=0.234,
+            longitude=33.567,
             planting_date=timezone.now().date()
         )
         
@@ -137,7 +149,7 @@ class WeatherRecordAPITests(APITestCase):
             rainfall=10.0,
             wind_speed=5.0,
             weather_condition='sunny',
-            forecast_date=timezone.now().date()
+            forecast_date=(timezone.now() - timezone.timedelta(days=1)).date()
         )
         
         self.weather2 = WeatherRecord.objects.create(
@@ -147,7 +159,7 @@ class WeatherRecordAPITests(APITestCase):
             rainfall=0.0,
             wind_speed=3.0,
             weather_condition='cloudy',
-            forecast_date=(timezone.now() - timezone.timedelta(days=1)).date()
+            forecast_date=(timezone.now() - timezone.timedelta(days=2)).date()
         )
         
         self.weather3 = WeatherRecord.objects.create(
@@ -157,7 +169,7 @@ class WeatherRecordAPITests(APITestCase):
             rainfall=15.0,
             wind_speed=8.0,
             weather_condition='rainy',
-            forecast_date=timezone.now().date()
+            forecast_date=(timezone.now() - timezone.timedelta(days=1)).date()
         )
     
     def test_list_weather_records(self):
@@ -180,7 +192,7 @@ class WeatherRecordAPITests(APITestCase):
             'rainfall': 5.0,
             'wind_speed': 10.0,
             'weather_condition': 'partly_cloudy',
-            'forecast_date': timezone.now().date().isoformat(),
+            'forecast_date': (timezone.now() + timezone.timedelta(days=1)).date().isoformat(),
         }
         
         response = self.client.post('/api/weather_data/', data)
@@ -199,7 +211,7 @@ class WeatherRecordAPITests(APITestCase):
             'rainfall': 10.0,
             'wind_speed': 5.0,
             'weather_condition': 'sunny',
-            'forecast_date': timezone.now().date().isoformat(),
+            'forecast_date': (timezone.now() + timezone.timedelta(days=1)).date().isoformat(),
         }
         
         response = self.client.post('/api/weather_data/', data)
@@ -319,8 +331,12 @@ class WeatherRecordServiceTests(TestCase):
         self.farm = Farm.objects.create(
             owner=self.user,
             farm_name='Test Farm',
-            location='Test Location',
-            area_hectares=10.0,
+            crop_type='Maize',
+            farm_size=10.0,
+            district='Test District',
+            chiefdom='Test Chiefdom',
+            latitude=0.123,
+            longitude=32.456,
             planting_date=timezone.now().date()
         )
         

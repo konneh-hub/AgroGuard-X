@@ -33,6 +33,22 @@ class DiagnosisCreateSerializer(serializers.ModelSerializer):
             'severity', 'recommendation', 'ai_model_used'
         ]
 
+    def validate_image(self, image):
+        from django.conf import settings
+        from rest_framework.exceptions import ValidationError
+        # size check
+        max_size = getattr(settings, 'DATA_UPLOAD_MAX_MEMORY_SIZE', 10485760)
+        if hasattr(image, 'size') and image.size and image.size > max_size:
+            raise ValidationError(f'Image size exceeds limit of {max_size} bytes')
+
+        # extension check
+        name = getattr(image, 'name', '') or ''
+        allowed_ext = ('.jpg', '.jpeg', '.png')
+        if not any(name.lower().endswith(ext) for ext in allowed_ext):
+            raise ValidationError('Unsupported image type. Allowed: jpg, jpeg, png')
+
+        return image
+
 
 class DiagnosisListSerializer(serializers.ModelSerializer):
     """
